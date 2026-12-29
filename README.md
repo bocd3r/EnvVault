@@ -7,9 +7,16 @@
 
 **EnvVault** is a local-first `.env` and secret manager for developers. It helps you organize environment variables per project, keep secrets encrypted at rest, and spot configuration drift before it reaches production.
 
+## Preview
+
+| Dark Mode | Light Mode |
+| --- | --- |
+| ![EnvVault dark mode preview](./docs/dark.png) | ![EnvVault light mode preview](./docs/light.png) |
+
 ## Key Features
 
 - **Multi-project workspace** — Manage multiple projects from a single local dashboard.
+- **Import existing projects** — Bring an existing project in by using **Browse folder** (native file explorer) or **Scan folder** (local path) to detect `.env*` files automatically.
 - **Environment-aware variables** — Default environments per project: `development`, `staging`, and `production`.
 - **Local encryption (AES-256-GCM)** — Secret values are encrypted before being stored in SQLite.
 - **`.env` import/export** — Import existing `.env` files and export environment files when you need them.
@@ -66,6 +73,8 @@ Main endpoints:
 - `GET /api/projects/[id]` — Get project details and environments
 - `PATCH /api/projects/[id]` — Update a project
 - `DELETE /api/projects/[id]` — Delete a project
+- `POST /api/projects/scan-local` — Scan a local folder path for `.env*` files (preview only)
+- `POST /api/projects/import-local` — Create/import a project from a local folder path
 
 ### Variables
 
